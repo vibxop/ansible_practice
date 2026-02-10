@@ -1,0 +1,28 @@
+---
+- name: webtest server playbook
+  hosts: test
+  tasks:
+    - name: create webtest grp
+      group: 
+        name: webtest
+    
+    - name: create webtest dir
+      file: 
+        state: directory
+        path: /webtest
+        mode: '2775'
+        group: webtest
+        owner: apache
+
+    - name: create sym link
+      file: 
+        src: /webtest
+        dest: /var/www/html/myweb
+        state: link
+        mode: '2775'
+        owner: apache
+
+    - name: create index file
+      copy: 
+        dest: /webtest/index.html
+        content: "Testing"

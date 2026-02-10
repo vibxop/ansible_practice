@@ -1,0 +1,34 @@
+---
+- name: create users and grps
+  hosts: dev, prod
+  vars_files:
+    - users_list.yml
+    - locker.yml
+  tasks:
+    - name: create grp opsdev
+      group: 
+        name: opsdev
+        state: present
+    - name: create grp opsmgr
+      group:
+        name: opsmgr
+        state: present
+      when: inventory_hostname in groups ['test']
+    - name: create user with job developer
+      user: 
+        name: "{{ item.name }}"
+        group: opsdev
+        state: present
+        password: "{{ dev_pass | password_hash('sha512') }}" 
+      loop: "{{ user }}"
+      when: item.job == "developer"
+    - name: Create user having job manager
+      user: 
+        name: "{{ item.name }}"
+        group: opsmgr
+        state: present
+        password: "{{ mgr_pass | password_hash('sha512') }}"
+      loop: "{{ user }}"
+      when:
+        - item.job == "manager" 
+        - inventory_hostname in groups ['test']

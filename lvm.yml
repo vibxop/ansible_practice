@@ -1,0 +1,44 @@
+---
+- name: Creating lvm
+  hosts: servera
+  tasks: 
+    - name: Fetching details
+      block:
+        - name: check if vg 'cs' exists
+          debug: 
+            msg: "VG cs does not exist"
+          when: "'cs' not in ansible_lvm.vgs"
+           
+        - name: creating 1200m lv
+          lvol:
+            vg: cs  
+            lv: data
+            size: 1200m
+          when: "cs' in ansible_lvm.vgs"
+      rescue:
+        - name: 1200m not available
+          debug:
+            msg: "Could not create lv of 1200m size"
+          when: "'cs' in ansible_lvm.vgs"
+        - name: create 800m instead
+          lvol:
+            vg: cs
+            lv: data
+            size: 800m
+          when: "'cs' in ansible_lvm.vgs"
+      always:
+        - name: format filesystem
+          filesystem:
+            fstype: ext4
+            dev: /dev/cs/data
+          when: "'cs' in ansible_lvm.vgs"
+        - name: create file for mounting
+          file:
+            path: /data
+            state: directory
+        - name: mount lvm
+          mount:
+            src: /dev/cs/data
+            path: /data
+            fstype: ext4
+            state: mounted

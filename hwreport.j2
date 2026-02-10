@@ -1,0 +1,6 @@
+-- Inventory hostname: {{ ansible_facts['fqdn'] }}
+-- Total mem in MB: {{ ansible_facts['memtotal_mb'] }}
+-- BIOS versio: {{ ansible_facts['bios_version'] }}
+-- Hostname: {{ ansible_hostname | default('NONE') }}
+-- ipv4: {{ ansible_default_ipv4.address | default('NONE') }}
+-- CPU: {{ ansible_processor }}

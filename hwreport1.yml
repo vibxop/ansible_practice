@@ -1,0 +1,8 @@
+---
+- name: Playbook for hwreport
+  hosts: all
+  tasks:
+    - name: Generating the hardware report
+      template:
+        src: /home/student/ansible/hwreport.j2
+        dest: /root/hwreport1.txt

@@ -1,0 +1,7 @@
+---
+- name: selinux 
+  hosts: all
+  vars:
+      - selinux_state: permissive
+  roles:  
+  

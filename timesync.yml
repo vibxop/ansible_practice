@@ -1,0 +1,12 @@
+- name: Manage timesync with 3 servers
+  hosts: all
+  vars:
+    timesync_ntp_servers:
+      - hostname: servera
+        iburst: true
+      - hostname: serverb
+        iburst: true
+    timesync_ntp_provider: chrony      
+  roles:
+    - rhel-system-roles.timesync
+

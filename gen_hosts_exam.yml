@@ -1,0 +1,9 @@
+---
+- name: host info
+  hosts: all
+  tasks:
+    - name: gen host info
+      template:
+        src: /home/student/ansible/hosts_exam.j2
+        dest: /etc/hosts_exam
+      when: inventory_hostname in groups['dev']

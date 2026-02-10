@@ -1,0 +1,21 @@
+---
+- name: install req pkgs
+  yum:
+    name: 
+      - httpd
+      - firewalld
+    state: present
+- name: start httpd service
+  service: 
+    name: httpd
+    state: started
+- name: add firewalld
+  firewalld:
+    service: http
+    state: enabled
+    permanent: yes
+    immediate: yes
+- name: copy template
+  template: 
+    src: /home/student/ansible/roles/apache/templates/template.j2
+    dest: /var/www/html/index.html

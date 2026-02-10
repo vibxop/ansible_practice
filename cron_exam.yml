@@ -1,0 +1,17 @@
+---
+- name: cron
+  hosts: all
+  tasks:
+    - name: user
+      user: 
+        name: natasha
+        state: present
+    - name:
+      cron:
+        name: "cronjob"
+        user: natasha
+        job: 'logger "EX294"'
+        minute: "*/2"
+        state: present
+  
+      

@@ -1,0 +1,6 @@
+---
+- name: config web servers with PHP Hello
+  hosts: webservers
+  become: true
+  roles:
+    - 

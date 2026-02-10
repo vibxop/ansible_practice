@@ -1,0 +1,29 @@
+---
+- name: hwreport
+  hosts: all
+  tasks: 
+    - name: copy file
+      copy: 
+        src: hwreport.empty
+        dest: /root/hwreport.txt
+
+    - name: hostname
+      lineinfile: 
+        path: /root/hwreport.txt
+        regexp: "^HOSTNAME="
+        line: "HOSTNAME={{ ansible_hostname | default('NONE')}}"
+        state: present
+    
+    - name: memtotal
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^MEMORY="
+        line: "MEMORY={{ ansible_memtotal_mb | default('NONE')}}"
+        state: present
+
+    - name: bios
+      lineinfile: 
+        path: /root/hwreport.txt
+        regexp: "^BIOS_VERSION="
+        line: "BIOS_VERSION={{ ansible_bios_version | default('NONE')}}"
+        state: present

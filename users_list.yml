@@ -1,0 +1,14 @@
+users: 
+- name: hulk
+  job: developer
+  uid: 3000
+
+- name: thor
+  job: manager
+  uid: 3001
+
+- name: ayu
+  job: developer
+  uid: 3002
+
+

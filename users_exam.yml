@@ -1,0 +1,35 @@
+---
+- name: user grps
+  hosts: dev, test
+  vars_files:
+    - /ansible/users_list.yml
+    - /ansible/vault.yml
+  tasks:
+    - name: grp opsdev
+      group:    
+        name: opsdev
+        state: present
+    - name: opsmgr
+      group:
+        name: opsmgr
+        state: present
+      when: inventory_hostname in groups['test']
+    - name: job for developer
+      user: 
+        name: "{{ item.name }}"
+        uid: "{{ item.uid }}"
+        groups: opsdev
+        state: present
+        password: "{{ dev_pass | password_hash('sha512')}}"
+      loop: "{{ users }}"
+      when: item.job==developer
+
+    - name: job manager
+      user:
+        name: "{{ item.user }}"
+      loop: "{{ user }}"
+      when: 
+        - item.job==manager
+        - inventory_hostname in groups['test']
+# ansible-playbook users.yml --vault-password-file:password.txt
+       

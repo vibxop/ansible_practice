@@ -1,0 +1,26 @@
+---
+- name: install packages
+  hosts: dev, test, prod
+  tasks: 
+        - name: install php and mariadb
+          yum:
+            name:
+              - php
+              - mariadb-server
+            state: present
+
+- name: install grp packages
+  hosts: prod
+  tasks: 
+      - name: install 'dev tools'
+        yum:
+           name: "@Development Tools"   
+           state: present 
+- name: update all packages
+  hosts: dev
+  tasks:
+      - name: update all
+        yum:
+            name: "*"
+            state: latest
+

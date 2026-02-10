@@ -1,0 +1,16 @@
+---
+- name: cronjob playbook
+  hosts: all
+  tasks: 
+    - name: creating user natasha
+      user:
+        name: natasha
+        state: present
+
+    - name: schedule cronjob
+      cron: 
+        name: "cron job for natasha user"
+        user: natasha
+        job: 'logger "EX294 exam in progress!"'
+        minute: "*/2"
+        state: present

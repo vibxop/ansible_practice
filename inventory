@@ -1,0 +1,14 @@
+[dev]
+servera
+
+[test]
+serverb
+
+[prod]
+servera
+
+[balancers]
+serverb
+
+[webservers:children]
+prod

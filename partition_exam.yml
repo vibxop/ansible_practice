@@ -1,0 +1,49 @@
+---
+- name: part
+  hosts: all
+  tasks:
+    - name: check space
+      block:
+        - name: check spapce
+          debug:    
+            msg: "cound not create"
+          when: "'sdb' not in ansible_devices"
+
+        - name: create 1200MiB
+          parted:
+            device: /dev/sdb
+            number: 1
+            part_end: 1200MiB
+            state: present
+          when: "'sdb' in ansible_devices"  
+
+      rescue:
+        - name: failed no space
+          debug:
+            msg: "no space"
+          when: "'sdb1'not in ansible_devices.sdb"
+        - name: create 800MiB
+          parted: 
+            device: /dev/sdb
+            number: 1
+            part_end: 800MiB
+            state: present
+          when: "'sdb' in ansible_devices"
+
+      always:
+        - name: fstype
+          filestystem:
+            fstype: ext4
+            dev: /dev/sdb1
+          when: "'sdb1' in ansible_devices.sdb"
+        - name: mount
+          mount:
+            path: /srv
+            src: /dev/sdb1
+            fstype: ext4
+            state: mounted
+          when: inventory_hostname in groups['prod']
+        
+  
+
+      

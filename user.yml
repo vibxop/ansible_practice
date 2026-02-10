@@ -1,0 +1,39 @@
+---
+- name: Create Groups and Add users form provided file
+  hosts: dev, test
+  vars_files:
+    - /home/student/ansible/users_list.yml
+    - /home/student/ansible/vault.yml
+  tasks:
+    - name: create opsdev group
+      group:
+        name: opsdev
+        state: present
+ 
+    - name: create grp opsmgr
+      group:
+        name: opsmgr
+        state: present
+      when: inventory_hostname in groups['test']
+
+    - name: Create User having job -> developer
+      user:
+        name: "{{ item.name }}"
+        uid: "{{ item.uid }}"
+        groups: opsdev
+        state: present
+        password: "{{ dev_pass | password_hash('sha512') }}"
+      loop: "{{ users }}"
+      when: item.job == "developer"
+
+    - name: Create User having job -> manager
+      user:
+        name: "{{ item.name }}"
+        uid: "{{ item.uid }}"
+        groups: opsmgr
+        state: present
+        password: "{{ mgr_pass | password_hash('sha512') }}"
+      loop: "{{ users }}"
+      when:
+        - item.job == "manager"
+        - inventory_hostname in groups['test']

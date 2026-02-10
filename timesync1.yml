@@ -1,0 +1,10 @@
+---
+- name: Timesync using rhel roles
+  hosts: all
+  vars:
+    timesync_ntp_servers:
+      - hostname: 172.25,254.250
+        iburst: yes
+    timesync_ntp_provider: chrony
+  roles:
+    - rhel-system-roles.timesync

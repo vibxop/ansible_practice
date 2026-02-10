@@ -1,0 +1,10 @@
+2026-02-10T11:25:48.343634+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' Image inspection failed, image assumed to be corrupted or missing
+2026-02-10T11:25:48.343895+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stdout: []
+
+2026-02-10T11:25:48.343939+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stderr: Error: ghcr.io/ansible/community-ansible-dev-tools:latest: image not known
+
+2026-02-10T11:26:08.170354+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' Image inspection failed, image assumed to be corrupted or missing
+2026-02-10T11:26:08.170593+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stdout: []
+
+2026-02-10T11:26:08.170637+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stderr: Error: ghcr.io/ansible/community-ansible-dev-tools:latest: image not known
+

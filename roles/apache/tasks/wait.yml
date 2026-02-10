@@ -1,0 +1,23 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for apache
+
+- name: install packages
+  yum: 
+    name: httpd
+    state: present
+- name: j2 template
+  template:
+    src: template.j2
+    dest: /var/www/html/index.html
+- name: start httpd service
+  service: 
+    name: httpd
+    state: started
+    enabled: true
+- name: start firewalld
+  firewalld:
+    service: http
+    state: enabled
+    permanent: yes
+    immediate: yes

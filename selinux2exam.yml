@@ -1,0 +1,9 @@
+# ansible-galaxy install linux-system-roles.selinux
+---
+- name: selinux 
+  hosts: all
+  vars:
+      - selinux_state: enforcing
+  roles:  
+      - linux-system-roles.selinux
+#ansible-navigator run -m stdout selinux2exam.yml

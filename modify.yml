@@ -1,0 +1,15 @@
+---
+- name: replace file acc to grp name
+  hosts: all
+  tasks:
+    - name: for dev grp
+      copy: 
+        content: "Development"
+        dest: /etc/issue
+      when: inventory_hostname in groups['dev']
+    - name: for test grp
+      copy: 
+        content: "Test"
+        dest: /etc/issue
+      when: inventory_hostname in groups['test']
+    
